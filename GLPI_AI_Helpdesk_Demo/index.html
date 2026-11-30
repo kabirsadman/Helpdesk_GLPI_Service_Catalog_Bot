@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width,initial-scale=1" name="viewport"/>
+        <title>IT Helpdesk AI • Manager Demo</title>
+        <style>
+            :root {
+                font-family: Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+                color: #142a43;
+                background: #eef3f8;
+                --navy: #112941;
+                --blue: #1a62af;
+                --muted: #6d8095;
+                --border: #dce5ef;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                min-height: 100vh;
+            }
+
+            button,textarea,select {
+                font: inherit;
+            }
+
+            button {
+                cursor: pointer;
+            }
+
+            .layout {
+                display: flex;
+                min-height: 100vh;
+            }
+
+            .aside {
+                width: 292px;
+                flex: none;
+                background: #132b45;
+                color: #eaf3ff;
+                padding: 27px 19px;
+                display: flex;
+                flex-direction: column;
+                gap: 23px;
+            }
+
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 11px;
+                font-size: 18px;
+                font-weight: 800;
+                letter-spacing: -.5px;
+            }
+
+            .logo {
+                width: 43px;
+                height: 43px;
+                border-radius: 13px;
+                background: #2368b5;
+                display: grid;
+                place-items: center;
+                font-size: 23px;
+            }
+
+            .brand small {
+                display: block;
+                font-size: 11px;
+                letter-spacing: 1.6px;
+                text-transform: uppercase;
+                color: #a7c4e6;
+                font-weight: 600;
+                margin-top: 3px;
+            }
+
+            .panel-title {
+                font-size: 10px;
+                color: #91afce;
+                text-transform: uppercase;
+                letter-spacing: 1.6px;
+                font-weight: 800;
+                margin-bottom: 12px;
+            }
+
+            .sidebar-info {
+                background: #1b3957;
+                border: 1px solid #385672;
+                border-radius: 13px;
+                padding: 15px;
+                line-height: 1.6;
+                font-size: 12px;
+                color: #c0d4ec;
+            }
+
+            .sidebar-info b {
+                color: white;
+            }
+
+            .status-dot {
+                height: 7px;
+                width: 7px;
+                border-radius: 50%;
+                background: #5ce0aa;
+                display: inline-block;
+                margin-right: 8px;
+            }
+
+            .side-btn {
+                width: 100%;
+                border: 1px solid #426481;
+                color: #e8f3ff;
+                background: #1b3e62;
+                border-radius: 10px;
+                padding: 11px 12px;
+                text-align: left;
+                font-size: 12px;
+            }
+
+            .side-btn:hover {
+                background: #27517d;
+            }
+
+            .ticket-list {
+                display: flex;
+                flex-direction: column;
+                gap: 9px;
+            }
+
+            .ticket-card {
+                background: #193854;
+                border: 1px solid #3a5876;
+                padding: 12px;
+                border-radius: 10px;
+                line-height: 1.5;
+                font-size: 12px;
+            }
+
+            .ticket-card b {
+                color: #eaf4ff;
+            }
+
+            .ticket-card small {
+                color: #a5bdd5;
+                display: block;
+                margin-top: 4px;
+            }
+
+            .bottom {
+                margin-top: auto;
+                color: #92aac6;
+                font-size: 11px;
+                line-height: 1.7;
+            }
+
+            .main {
+                flex: 1;
+                min-width: 0;
+                display: flex;
+                flex-direction: column;
+                max-height: 100vh;
+            }
+
+            .topbar {
+                min-height: 83px;
+                background: white;
+                border-bottom: 1px solid var(--border);
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 17px 31px;
+                gap: 12px;
+            }
+
+            .topbar h1 {
+                margin: 0;
+                font-size: 20px;
+                letter-spacing: -.6px;
+            }
+
+            .topbar p {
+                margin: 4px 0 0;
+                font-size: 12px;
+                color: #73849a;
+            }
+
+            .pill {
+                font-size: 11px;
+                font-weight: 800;
+                border-radius: 30px;
+                padding: 9px 13px;
+                background: #e6f7ed;
+                color: #16754a;
+                white-space: nowrap;
+            }
+
+            .pill.demo {
+                background: #fff1d7;
+                color: #a46610;
+            }
+
+            .chat-content {
+                flex: 1;
+                min-height: 0;
+                overflow: auto;
+                padding: 26px 30px 22px;
+            }
+
+            .chat-inner {
+                max-width: 850px;
+                margin: auto;
+            }
+
+            .notice {
+                border: 1px solid #cddfee;
+                background: #e8f2fd;
+                border-radius: 12px;
+                color: #375c80;
+                padding: 12px 14px;
+                font-size: 12px;
+                line-height: 1.5;
+                margin-bottom: 21px;
+            }
+
+            .intro {
+                padding: 7px 0 12px;
+            }
+
+            .intro h2 {
+                font-size: 25px;
+                margin: 0 0 7px;
+                letter-spacing: -.8px;
+            }
+
+            .intro p {
+                margin: 0;
+                color: var(--muted);
+                font-size: 13px;
+                line-height: 1.7;
+            }
+
+            .chips {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+                margin: 17px 0 24px;
+            }
+
+            .chip {
+                background: white;
+                border: 1px solid #d4e0ed;
+                color: #355773;
+                border-radius: 24px;
+                padding: 10px 14px;
+                font-size: 12px;
+            }
+
+            .chip:hover {
+                background: #e2effe;
+                border-color: #98b7dc;
+            }
+
+            .messages {
+                display: flex;
+                flex-direction: column;
+                gap: 22px;
+            }
+
+            .msg {
+                display: flex;
+                gap: 11px;
+                align-items: flex-start;
+                max-width: 90%;
+            }
+
+            .msg.user {
+                align-self: flex-end;
+                flex-direction: row-reverse;
+            }
+
+            .avatar {
+                width: 32px;
+                height: 32px;
+                flex: none;
+                border-radius: 10px;
+                background: #d8e8f9;
+                color: #205899;
+                display: grid;
+                place-items: center;
+                font-size: 16px;
+                font-weight: 800;
+            }
+
+            .user .avatar {
+                background: #c2e9d8;
+                color: #237154;
+            }
+
+            .bubble {
+                background: white;
+                border: 1px solid #dfe8f1;
+                box-shadow: 0 3px 10px #172e4807;
+                border-radius: 4px 14px 14px 14px;
+                padding: 15px 17px;
+                white-space: pre-wrap;
+                font-size: 13.2px;
+                line-height: 1.7;
+                overflow-wrap: anywhere;
+            }
+
+            .user .bubble {
+                background: #1b67b5;
+                border-color: #1b67b5;
+                color: white;
+                border-radius: 14px 4px 14px 14px;
+            }
+
+            .msgmeta {
+                color: #7f91a6;
+                font-size: 10px;
+                margin-top: 7px;
+            }
+
+            .user .msgmeta {
+                text-align: right;
+            }
+
+            .composer {
+                border-top: 1px solid var(--border);
+                padding: 16px 25px 20px;
+                background: #fff;
+            }
+
+            .composer-inner {
+                max-width: 850px;
+                margin: auto;
+            }
+
+            .tools {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+                margin-bottom: 11px;
+            }
+
+            .tools label {
+                font-size: 12px;
+                color: #6d8299;
+            }
+
+            .tools select {
+                font-size: 12px;
+                border: 1px solid #d5e2ee;
+                padding: 8px 10px;
+                border-radius: 8px;
+                background: white;
+                color: #284966;
+                max-width: 260px;
+            }
+
+            .ticket-action {
+                font-size: 12px;
+                font-weight: 700;
+                border: 1px solid #b4cee7;
+                color: #17599d;
+                border-radius: 9px;
+                padding: 9px 13px;
+                background: #eff6ff;
+            }
+
+            .ticket-action:disabled {
+                opacity: .45;
+                cursor: not-allowed;
+            }
+
+            .entry {
+                display: flex;
+                align-items: end;
+                gap: 10px;
+                border: 1px solid #cad9e9;
+                border-radius: 14px;
+                padding: 7px 7px 7px 15px;
+                box-shadow: 0 2px 7px #203c6012;
+            }
+
+            .entry:focus-within {
+                border-color: #367cce;
+                box-shadow: 0 0 0 3px #367cce1d;
+            }
+
+            textarea {
+                flex: 1;
+                min-width: 0;
+                border: 0;
+                outline: 0;
+                resize: none;
+                min-height: 42px;
+                max-height: 125px;
+                padding: 11px 0;
+                line-height: 1.45;
+                font-size: 13px;
+                color: #243e55;
+            }
+
+            textarea::placeholder {
+                color: #9aabba;
+            }
+
+            .send {
+                background: #1666b9;
+                color: white;
+                border: 0;
+                border-radius: 10px;
+                min-height: 43px;
+                padding: 0 20px;
+                font-size: 13px;
+                font-weight: 800;
+            }
+
+            .send:disabled {
+                opacity: .45;
+                cursor: not-allowed;
+            }
+
+            .footnote {
+                text-align: center;
+                color: #8b9bad;
+                font-size: 10px;
+                padding-top: 9px;
+            }
+
+            .loader {
+                font-size: 12px;
+                color: #6686a7;
+                margin: 7px 44px;
+            }
+
+            .toast {
+                position: fixed;
+                right: 21px;
+                bottom: 130px;
+                background: #143858;
+                color: white;
+                border-radius: 12px;
+                padding: 14px 18px;
+                max-width: 350px;
+                box-shadow: 0 14px 40px #15283f44;
+                font-size: 12px;
+                line-height: 1.6;
+                display: none;
+            }
+
+            .toast.open {
+                display: block;
+            }
+
+            dialog {
+                border: 0;
+                border-radius: 17px;
+                max-width: 520px;
+                width: calc(100% - 30px);
+                padding: 26px;
+                box-shadow: 0 20px 80px #122b4a55;
+            }
+
+            dialog::backdrop {
+                background: #102a4690;
+            }
+
+            dialog h3 {
+                margin: 0 0 9px;
+                font-size: 20px;
+            }
+
+            dialog p {
+                font-size: 13px;
+                color: #61748a;
+                line-height: 1.6;
+            }
+
+            dialog label {
+                font-size: 12px;
+                color: #324d67;
+                font-weight: 700;
+                display: block;
+                margin: 15px 0 7px;
+            }
+
+            dialog select,dialog textarea {
+                width: 100%;
+                border: 1px solid #d2e0ed;
+                border-radius: 8px;
+                padding: 11px;
+                font-size: 13px;
+            }
+
+            dialog textarea {
+                height: 92px;
+                max-height: none;
+                resize: vertical;
+            }
+
+            dialog .row {
+                display: flex;
+                justify-content: flex-end;
+                gap: 9px;
+                margin-top: 20px;
+            }
+
+            .secondary {
+                padding: 11px 16px;
+                border: 1px solid #cbd9e6;
+                background: white;
+                border-radius: 9px;
+            }
+
+            .primary {
+                padding: 11px 16px;
+                border: 0;
+                background: #1767b9;
+                color: white;
+                font-weight: 700;
+                border-radius: 9px;
+            }
+
+            .important {
+                margin-top: 12px;
+                background: #fff4dc;
+                border: 1px solid #f4d99e;
+                border-radius: 8px;
+                padding: 10px;
+                font-size: 11px;
+                color: #76561f;
+                line-height: 1.5;
+            }
+
+            @media(max-width:850px) {
+                .aside {
+                    width: 225px;
+                }
+
+                .topbar {
+                    padding: 16px;
+                }
+
+                .chat-content {
+                    padding: 18px;
+                }
+
+                .composer {
+                    padding: 12px;
+                }
+
+                .topbar h1 {
+                    font-size: 16px;
+                }
+
+            }
+
+            @media(max-width:610px) {
+                .aside {
+                    display: none;
+                }
+
+                .topbar {
+                    min-height: 76px;
+                }
+
+                .msg {
+                    max-width: 100%;
+                }
+
+                .tools {
+                    flex-wrap: wrap;
+                }
+
+                .intro h2 {
+                    font-size: 21px;
+                }
+
+                .pill {
+                    font-size: 9px;
+                }
+
+            }
+        </style>
+    </head>
+    <body>
+        <div class="layout">
+            <aside class="aside">
+                <div class="brand">
+                    <div class="logo">✳</div>
+                    <div>IT Helpdesk<small>AI Assistant · Prototype</small></div>
+                </div>
+                <div>
+                    <div class="panel-title">Prototype status</div>
+                    <div class="sidebar-info">
+                        <div><span class="status-dot"></span>Local demo server active</div>
+                        <div style="margin-top:8px"><b>Integrations:</b> None</div>
+                        <div><b>Real GLPI tickets:</b> None</div>
+                        <div><b>Real notifications:</b> None</div>
+                        <div style="margin-top:8px"><b>AI engine:</b> <span id="sidebarMode">Checking...</span></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="panel-title">Session controls</div>
+                    <button class="side-btn" id="resetButton">↻   Start a fresh demo</button>
+                </div>
+                <div>
+                    <div class="panel-title">Simulated ticket inbox <span id="ticketCount">(0)</span></div>
+                    <div class="ticket-list" id="ticketList">
+                        <div class="sidebar-info">Tickets you create in this demo appear here. Alerts are simulated only.</div>
+                    </div>
+                </div>
+               
+            </aside>
+            <main class="main">
+                <header class="topbar">
+                    <div>
+                        <h1>Helpdesk BOT (Demo)</h1>
+                        
+                    </div>
+                    <span class="pill demo" id="modePill">Checking AI mode...</span>
+                </header>
+                <section class="chat-content" id="chatScroll">
+                    <div class="chat-inner">
+                        
+                        <section class="intro" id="welcome">
+                            <h2>Hi there! How can I help?</h2>
+                            <p>Tell me what's happening with your IT service. I'll suggest safe steps, help categorize the issue, and simulate a handoff to the right support group if needed.</p>
+                            <div class="chips">
+                                <button class="chip" data-prompt="My Outlook is not sending emails. How can I fix it?">✉   Outlook not sending</button>
+                                <button class="chip" data-prompt="I cannot log in to FLEXCUBE UBS and see an access denied error.">▣   FLEXCUBE login issue</button>
+                                <button class="chip" data-prompt="The internet connection is down for our entire branch.">⌁   Branch network down</button>
+                                <button class="chip" data-prompt="I received a suspicious email asking for my login password.">◇   Suspicious email</button>
+                                <button class="chip" data-prompt="I have an IT-related issue that is not listed in the available categories."> Others</button>
+                            </div>
+                        </section>
+                        <div class="messages" id="messages"></div>
+                        <div class="loader" hidden="" id="typing">Assistant is preparing a reply...</div>
+                    </div>
+                </section>
+                <footer class="composer">
+                    <div class="composer-inner">
+                        <div class="tools">
+                            <label for="category">Suggested routing: <strong id="suggested">Not classified</strong></label>
+                            <button class="ticket-action" disabled="" id="ticketButton">＋ Create demo ticket</button>
+                        </div>
+                        <div class="entry">
+                            <textarea id="messageInput" maxlength="2400" placeholder="Describe your IT issue... (Enter to send, Shift+Enter for a new line)" rows="1"></textarea>
+                            <button class="send" id="sendButton">Send →</button>
+                        </div>
+                        <div class="footnote" id="modeNote">AI mode is determined by local server settings. Demo tickets are never sent to GLPI.</div>
+                    </div>
+                </footer>
+            </main>
+        </div>
+        <dialog id="ticketDialog">
+            <form id="ticketForm">
+                <h3>Create a simulated ticket</h3>
+                <p>A demo ticket will appear in the local inbox and a simulated support-team alert will be logged. Nothing is sent to GLPI or actual employees.</p>
+                <label for="ticketCategory">Support category</label>
+                <select id="ticketCategory"></select>
+                <label for="ticketSummary">Issue summary</label>
+                <textarea id="ticketSummary" maxlength="900" required=""></textarea>
+                <div class="important">Priority/SLA needs human review of impact and urgency. This demonstration does not assign a binding SLA.</div>
+                <div class="row">
+                    <button class="secondary" id="cancelTicket" type="button">Cancel</button>
+                    <button class="primary" type="submit">Create demo ticket</button>
+                </div>
+            </form>
+        </dialog>
+        <div class="toast" id="toast"></div>
+        <script>
+            const $ = id => document.getElementById(id);
+            const sid = window.crypto && crypto.randomUUID ? crypto.randomUUID() : 'demo_' + Math.random().toString(36).slice(2) + Date.now();
+            let sessionId = sid, busy = false, lastIssue = '', suggestedCategory = '', mockTicketCount = 0, categories = [];
+
+            function toast(message) {
+                $('toast').textContent = message;
+                $('toast').classList.add('open');
+                setTimeout(() => $('toast').classList.remove('open'), 5500);
+            }
+
+            function addMessage(sender, text, meta = '') {
+                const node = document.createElement('div');
+                node.className = 'msg ' + (sender === 'user' ? 'user' : 'assistant');
+                const avatar = document.createElement('div');
+                avatar.className = 'avatar';
+                avatar.textContent = sender === 'user' ? 'U' : '✳';
+                const body = document.createElement('div');
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                bubble.textContent = text;
+                body.appendChild(bubble);
+                if (meta) {
+                    const detail = document.createElement('div');
+                    detail.className = 'msgmeta';
+                    detail.textContent = meta;
+                    body.appendChild(detail);
+                }
+                node.appendChild(avatar);
+                node.appendChild(body);
+                $('messages').appendChild(node);
+                $('chatScroll').scrollTop = $('chatScroll').scrollHeight;
+            }
+
+            function setBusy(value) {
+                busy = value;
+                $('sendButton').disabled = value;
+                $('messageInput').disabled = value;
+                $('typing').hidden = !value;
+            }
+
+            async function api(path, options) {
+                const response = await fetch(path, {
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }, ...options
+                });
+                const data = await response.json();
+                if (!response.ok)
+                    throw new Error(data.detail || 'Service failed');
+                return data;
+            }
+
+            async function sendMessage(text) {
+                const msg = (text || $('messageInput').value).trim();
+                if (!msg || busy)
+                    return;
+                lastIssue = msg;
+                $('welcome').style.display = 'none';
+                addMessage('user', msg);
+                $('messageInput').value = '';
+                setBusy(true);
+                $('ticketButton').disabled = false;
+                try {
+                    const out = await api('/api/chat', {
+                        method: 'POST', body: JSON.stringify({
+                            session_id: sessionId, message: msg
+                        })
+                    });
+                    sessionId = out.session_id;
+                    suggestedCategory = out.category;
+                    $('suggested').textContent = out.category;
+                    let note = out.mode + (out.urgent ? ' · Possible urgent issue—escalate promptly' : '');
+                    addMessage('assistant', out.reply, note);
+                    if (out.error)
+                        toast('AI is unavailable; a clearly labeled scripted fallback replied. ' + out.error);
+                }
+                catch (e) {
+                    addMessage('assistant', 'I could not contact the demo server. Please check that the PHP demo server is running.', 'Connection error');
+                    toast(e.message);
+                }
+                finally {
+                    setBusy(false);
+                    $('messageInput').focus();
+                    $('chatScroll').scrollTop = $('chatScroll').scrollHeight;
+                }
+            }
+
+            async function refreshTickets() {
+                try {
+                    const res = await api('/api/tickets?session_id=' + encodeURIComponent(sessionId));
+                    $('ticketCount').textContent = '(' + res.tickets.length + ')';
+                    $('ticketList').replaceChildren();
+                    if (!res.tickets.length) {
+                        $('ticketList').textContent = 'No demo tickets yet.';
+                        return;
+                    }
+                    for (const ticket of res.tickets.slice().reverse()) {
+                        const div = document.createElement('div');
+                        div.className = 'ticket-card';
+                        const top = document.createElement('b');
+                        top.textContent = ticket.id + ' · ' + ticket.category;
+                        const details = document.createElement('small');
+                        details.textContent = 'Assigned (simulated): ' + ticket.team + '\n' + ticket.status;
+                        div.append(top, details);
+                        $('ticketList').appendChild(div);
+                    }
+                }
+                catch (e) {
+                    toast(e.message);
+                }
+            }
+
+            async function startup() {
+                try {
+                    const c = await api('/api/config');
+                    categories = c.categories || [];
+                    $('ticketCategory').replaceChildren();
+                    categories.forEach(c => {
+                        const o = document.createElement('option');
+                        o.value = c;
+                        o.textContent = c;
+                        $('ticketCategory').appendChild(o);
+                    });
+                    const real = !!c.real_ai;
+                    $('modePill').textContent = real ? '● Genuine AI mode' : '◉ Scripted preview mode';
+                    $('modePill').className = 'pill' + (real ? '' : ' demo');
+                    $('sidebarMode').textContent = real ? ('AI via ' + c.provider) : 'Scripted preview';
+                    $('modeNote').textContent = real ? 'AI responses powered by configured ' + c.provider + ' model · Tickets and alerts still simulated' : '';
+                }
+                catch (e) {
+                    $('modePill').textContent = 'Server unavailable';
+                    toast('Run php app.php to start the demo.');
+                }
+            }
+            $('sendButton').addEventListener('click', () => sendMessage());
+            $('messageInput').addEventListener('keydown', e => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendMessage();
+                }
+            });
+            document.querySelectorAll('.chip').forEach(button => button.addEventListener('click', () => sendMessage(button.dataset.prompt)));
+            $('ticketButton').addEventListener('click', () => {
+                if (!lastIssue)
+                    return;
+                $('ticketCategory').value = categories.includes(suggestedCategory) ? suggestedCategory : categories[0];
+                $('ticketSummary').value = lastIssue;
+                $('ticketDialog').showModal();
+            });
+            $('cancelTicket').addEventListener('click', () => $('ticketDialog').close());
+            $('ticketForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                try {
+                    const res = await api('/api/ticket', {
+                        method: 'POST', body: JSON.stringify({
+                            session_id: sessionId, category: $('ticketCategory').value, issue_summary: $('ticketSummary').value
+                        })
+                    });
+                    $('ticketDialog').close();
+                    const t = res.ticket;
+                    addMessage('assistant', 'Demo ticket ' + t.id + ' created (simulation only).\nCategory: ' + t.category + ' → ' + t.subcategory + '\nSupport group: ' + t.team + '\nStatus: ' + t.status + '\nNotification: ' + t.notification + '\nPriority / SLA: Needs human triage.\nPlease wait for the appropriate support team—this is a demonstration and no technician was actually contacted.', 'Simulated ticket and alert · No GLPI integration');
+                    toast('Demo ticket ' + t.id + ' created; notification simulated.');
+                    refreshTickets();
+                }
+                catch (err) {
+                    toast(err.message);
+                }
+            });
+            $('resetButton').addEventListener('click', async () => {
+                if (!confirm('Clear the demo messages and simulated tickets?'))
+                    return;
+                try {
+                    await api('/api/reset', {
+                        method: 'POST'
+                    });
+                    location.reload();
+                }
+                catch (e) {
+                    toast(e.message);
+                }
+            });
+            startup();
+        </script>
+    </body>
+</html>
